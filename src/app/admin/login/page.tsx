@@ -1,0 +1,157 @@
+"use client";
+
+import { BrandLogo } from "@/components/BrandLogo";
+import { ThemeToggle } from "@/components/ThemeToggle";
+
+import React, { useState } from "react";
+import { useRouter } from "next/navigation";
+import Link from "next/link";
+import { Lock, Mail, ArrowRight, AlertCircle } from "lucide-react";
+
+export default function AdminLoginPage() {
+  const router = useRouter();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+
+  const handleLogin = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setErrorMessage(null);
+
+    if (!email.trim() || !password.trim()) {
+      setErrorMessage("Silakan masukkan email dan kata sandi.");
+      return;
+    }
+
+    setIsLoading(true);
+
+    try {
+      const res = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: email.trim(), password: password.trim() }),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok || !data.success) {
+        throw new Error(data.error || "Email atau kata sandi tidak valid.");
+      }
+
+      router.push("/admin");
+      router.refresh();
+    } catch (err: any) {
+      setErrorMessage(err.message || "Gagal masuk ke sistem.");
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  return (
+    <div className="glass-page min-h-screen text-warm-cream flex flex-col justify-center items-center p-4 sm:p-6">
+      <div className="mb-4 flex w-full max-w-md justify-end">
+        <ThemeToggle />
+      </div>
+
+      {/* Brand Header */}
+      <div className="w-full max-w-md text-center space-y-3 mb-8">
+        <Link
+          href="/"
+          className="inline-flex items-center gap-3 group focus-visible:ring-2 focus-visible:ring-matcha-mist rounded-sm p-1"
+        >
+          <BrandLogo className="size-16" />
+          <div className="text-left">
+            <span className="tracking-widest text-lg font-bold text-warm-cream uppercase block">
+              Rindang Teduh
+            </span>
+            <span className="text-[10px] tracking-widest text-moss uppercase font-medium">
+              Panel Pengelola Internal (CMS)
+            </span>
+          </div>
+        </Link>
+      </div>
+
+      {/* Login Card */}
+      <div className="motion-enter w-full max-w-md glass-panel rounded-[1.5rem] p-8 space-y-6">
+        <div>
+          <h1 className="text-2xl font-bold text-warm-cream">
+            Masuk ke Panel Admin
+          </h1>
+          <p className="text-xs text-warm-cream/70 mt-1">
+            Gunakan kredensial staf resmi Anda. Sesi aktif dilindungi dan berakhir otomatis setelah 30 menit tidak aktif.
+          </p>
+        </div>
+
+        {errorMessage && (
+          <div className="p-3.5 rounded-lg bg-red-900/60 border border-red-700 text-red-200 text-xs flex items-center gap-2">
+            <AlertCircle className="w-4 h-4 text-red-400 shrink-0" />
+            <span>{errorMessage}</span>
+          </div>
+        )}
+
+        <form onSubmit={handleLogin} className="space-y-4">
+          <div>
+            <label
+              htmlFor="email"
+              className="block text-xs uppercase font-semibold tracking-wider text-moss mb-1.5"
+            >
+              Email Akun Staf:
+            </label>
+            <div className="relative">
+              <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-moss" />
+              <input
+                id="email"
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="nama@rindangteduh.com"
+                className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-forest-night/70 border border-moss/50 text-warm-cream text-xs placeholder:text-muted-ink/80 focus:border-matcha-mist focus:ring-1 focus:ring-matcha-mist min-h-[44px]"
+                required
+              />
+            </div>
+          </div>
+
+          <div>
+            <label
+              htmlFor="password"
+              className="block text-xs uppercase font-semibold tracking-wider text-moss mb-1.5"
+            >
+              Kata Sandi:
+            </label>
+            <div className="relative">
+              <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-moss" />
+              <input
+                id="password"
+                type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="••••••••"
+                className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-forest-night/70 border border-moss/50 text-warm-cream text-xs placeholder:text-muted-ink/80 focus:border-matcha-mist focus:ring-1 focus:ring-matcha-mist min-h-[44px]"
+                required
+              />
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            disabled={isLoading}
+            className="w-full py-3.5 px-4 glass-action rounded-full text-warm-cream text-xs font-semibold tracking-wider uppercase disabled:opacity-50 min-h-[44px] flex items-center justify-center gap-2 pt-3"
+          >
+            <span>{isLoading ? "Memeriksa Autentikasi..." : "Masuk Ke Dashboard"}</span>
+            <ArrowRight className="w-4 h-4 text-matcha-mist" />
+          </button>
+        </form>
+
+        <div className="text-center pt-2">
+          <Link
+            href="/"
+            className="text-xs text-warm-cream/60 hover:text-matcha-mist transition-colors inline-block py-1"
+          >
+            Kembali ke Halaman Beranda Kafe
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+}
