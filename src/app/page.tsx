@@ -51,9 +51,8 @@ export default async function HomePage() {
                 </h1>
 
                 <p className="text-base sm:text-lg text-warm-cream/80 max-w-xl leading-relaxed font-normal">
-                  Seduhan kopi lokal dan kudapan hangat di bawah rindangnya pepohonan Politeknik
-                  Negeri Media Kreatif. Tempat terbuka untuk duduk santai, mengerjakan tugas, atau
-                  berkumpul bersama teman.
+                  Seduhan kopi lokal dan kudapan hangat di Srengseng Sawah, Jagakarsa. Tempat
+                  terbuka untuk duduk santai, mengerjakan tugas, atau berkumpul bersama teman.
                 </p>
 
                 <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
@@ -398,7 +397,8 @@ export default async function HomePage() {
                     {settings.cafeName}
                   </h3>
                   <p className="text-xs text-warm-cream/70 max-w-sm">
-                    Kawasan Kampus Politeknik Negeri Media Kreatif, Srengseng Sawah, Jagakarsa.
+                    Jl. Raya Lenteng Agung No.2g, RT.1/RW.1, Srengseng Sawah, Kec. Jagakarsa, Kota
+                    Jakarta Selatan, Daerah Khusus Ibukota Jakarta 12640
                   </p>
                   <a
                     href={settings.mapsLinkUrl}

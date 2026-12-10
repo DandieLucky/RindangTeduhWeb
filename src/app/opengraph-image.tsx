@@ -46,7 +46,7 @@ export default function OpenGraphImage() {
           >
             RT
           </div>
-          Warkop Polimedia
+          Warkop Jagakarsa
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>

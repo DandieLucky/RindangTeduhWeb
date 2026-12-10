@@ -5,8 +5,8 @@ export const initialData: DatabaseStore = {
   "id": 1,
   "cafeName": "Rindang Teduh Warkop",
   "tagline": "Teduh Bernaung, Hangat Berbincang",
-  "storyTitle": "Ruang Ngopi di Bawah Pohon Kampus",
-  "storyText": "Rindang Teduh hadir di kawasan kampus Polimedia Jakarta Selatan sebagai tempat singgah terbuka. Mahasiswa, pekerja kreatif, dan warga sekitar biasa datang untuk ngopi, mengerjakan tugas, atau berdiskusi bersama komunitas.",
+  "storyTitle": "Ruang Ngopi di Bawah Pohon",
+  "storyText": "Rindang Teduh hadir di kawasan Srengseng Sawah, Jagakarsa, Jakarta Selatan sebagai tempat singgah terbuka. Mahasiswa, pekerja kreatif, dan warga sekitar biasa datang untuk ngopi, mengerjakan tugas, atau berdiskusi bersama komunitas.",
   "features": [
     "Ruang terbuka hijau",
     "Kopi dan kudapan lokal",
@@ -14,7 +14,7 @@ export const initialData: DatabaseStore = {
     "Area diskusi komunitas",
     "Kapasitas hingga 80 kursi"
   ],
-  "address": "Jl. Srengseng Sawah No.17, Jagakarsa (Kawasan Kampus Politeknik Negeri Media Kreatif), Jakarta Selatan 12640.",
+  "address": "Jl. Raya Lenteng Agung No.2g, RT.1/RW.1, Srengseng Sawah, Kec. Jagakarsa, Kota Jakarta Selatan, Daerah Khusus Ibukota Jakarta 12640",
   "mapsEmbedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3965.317548918237!2d106.8249673!3d-6.3529245!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69ec3e5f2cf2e7%3A0x6b696f8c7df94676!2sPoliteknik%20Negeri%20Media%20Kreatif!5e0!3m2!1sid!2sid!4v1700000000000!5m2!1sid!2sid",
   "mapsLinkUrl": "https://maps.app.goo.gl/yXfpphxU1FUZXYPr7",
   "instagramUrl": "https://www.instagram.com/rindangteduh_/",

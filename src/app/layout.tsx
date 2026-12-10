@@ -5,7 +5,7 @@ import "./globals.css";
 
 const siteTitle = "Rindang Teduh Warkop - Profil Kafe, Menu Digital & Reservasi";
 const siteDescription =
-  "Nikmati seduhan kopi lokal, kudapan hangat, dan semilir angin di bawah naungan rindang Politeknik Negeri Media Kreatif Jakarta Selatan.";
+  "Seduhan kopi lokal, kudapan hangat, dan tempat duduk terbuka di Srengseng Sawah, Jagakarsa, Jakarta Selatan.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   icons: { icon: { url: brandLogoSrc, type: "image/jpeg" }, apple: brandLogoSrc },
   keywords: [
     "Rindang Teduh",
-    "Warkop Polimedia",
+    "Warkop Lenteng Agung",
     "Kopi Jagakarsa",
     "Menu Digital NFC QR",
     "Reservasi Kafe Jakarta",

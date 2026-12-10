@@ -17,7 +17,7 @@ export function Footer() {
                   Rindang Teduh Warkop
                 </span>
                 <span className="text-xs text-moss tracking-wider uppercase">
-                  Politeknik Negeri Media Kreatif
+                  Srengseng Sawah, Jagakarsa
                 </span>
               </div>
             </div>
