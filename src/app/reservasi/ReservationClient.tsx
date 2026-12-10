@@ -245,7 +245,7 @@ Mohon dicek ketersediaan jadwalnya. Terima kasih!`;
               {/* Box 4: Syarat & Ketentuan dari CMS */}
               <div className="pt-4 border-t border-moss/30 space-y-2">
                 <span className="text-xs text-moss font-semibold block">
-                  SYARAT & KETENTUAN (CMS)
+                  SYARAT & KETENTUAN
                 </span>
                 <ul className="text-xs text-warm-cream/70 space-y-1.5 leading-relaxed">
                   {rules.termsAndConditions.map((term, idx) => (
@@ -423,8 +423,8 @@ Mohon dicek ketersediaan jadwalnya. Terima kasih!`;
                       <div className="p-3.5 rounded-lg bg-red-50 border border-red-300 text-red-900 text-xs flex items-center gap-2">
                         <AlertTriangle className="w-4 h-4 text-red-600 shrink-0" />
                         <span>
-                          Kapasitas maksimal ruangan adalah {rules.maxGuests} orang. Mode Strict
-                          aktif.
+                          Kapasitas maksimal ruangan adalah {rules.maxGuests} orang. Jumlah
+                          peserta tidak dapat melebihi batas ini.
                         </span>
                       </div>
                     )}
@@ -493,6 +493,7 @@ Mohon dicek ketersediaan jadwalnya. Terima kasih!`;
                         type="text"
                         value={customerName}
                         onChange={(e) => setCustomerName(e.target.value)}
+                        placeholder="Contoh: Komunitas Fotografi Polimedia"
                         className="w-full px-3.5 py-2.5 rounded-lg bg-control border border-edge text-ink text-sm focus:ring-2 focus:ring-deep-forest min-h-[44px]"
                         required
                       />
@@ -510,6 +511,7 @@ Mohon dicek ketersediaan jadwalnya. Terima kasih!`;
                         type="tel"
                         value={customerPhone}
                         onChange={(e) => setCustomerPhone(e.target.value)}
+                        placeholder="Contoh: 081234567890"
                         className="w-full px-3.5 py-2.5 rounded-lg bg-control border border-edge text-ink text-sm tabular-nums focus:ring-2 focus:ring-deep-forest min-h-[44px]"
                         required
                       />

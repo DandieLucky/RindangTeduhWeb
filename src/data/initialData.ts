@@ -5,14 +5,14 @@ export const initialData: DatabaseStore = {
   "id": 1,
   "cafeName": "Rindang Teduh Warkop",
   "tagline": "Teduh Bernaung, Hangat Berbincang",
-  "storyTitle": "Lebih Dari Sekadar Tempat Duduk & Kopi",
-  "storyText": "Rindang Teduh lahir dari kerinduan akan ruang santai yang bersahaja namun berkarakter. Di tengah kesibukan perkuliahan dan padatnya kota, kami menyediakan kanopi alami untuk bertukar pikiran, mengerjakan proyek kreatif, atau menikmati hangatnya obrolan bersama teman.",
+  "storyTitle": "Ruang Ngopi di Bawah Pohon Kampus",
+  "storyText": "Rindang Teduh hadir di kawasan kampus Polimedia Jakarta Selatan sebagai tempat singgah terbuka. Mahasiswa, pekerja kreatif, dan warga sekitar biasa datang untuk ngopi, mengerjakan tugas, atau berdiskusi bersama komunitas.",
   "features": [
-    "🌿 Ruang Terbuka Hijau",
-    "☕ Kopi & Kudapan Lokal",
-    "📱 Akses Menu NFC & QR",
-    "👥 Area Diskusi Komunitas",
-    "🪑 Kapasitas Hingga 80 Kursi"
+    "Ruang terbuka hijau",
+    "Kopi dan kudapan lokal",
+    "Akses menu lewat NFC & QR",
+    "Area diskusi komunitas",
+    "Kapasitas hingga 80 kursi"
   ],
   "address": "Jl. Srengseng Sawah No.17, Jagakarsa (Kawasan Kampus Politeknik Negeri Media Kreatif), Jakarta Selatan 12640.",
   "mapsEmbedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3965.317548918237!2d106.8249673!3d-6.3529245!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69ec3e5f2cf2e7%3A0x6b696f8c7df94676!2sPoliteknik%20Negeri%20Media%20Kreatif!5e0!3m2!1sid!2sid!4v1700000000000!5m2!1sid!2sid",
@@ -1459,10 +1459,10 @@ export const initialData: DatabaseStore = {
     "19:00 WIB (Malam)"
   ],
   "termsAndConditions": [
-    "1. Pengajuan reservasi wajib diajukan minimal H-2 sebelum kegiatan.",
-    "2. Pembatalan tanpa biaya dapat dilakukan hingga H-1.",
+    "1. Kirim pengajuan reservasi minimal H-2 sebelum kegiatan.",
+    "2. Anda dapat membatalkan reservasi tanpa biaya hingga H-1.",
     "3. Fasilitas mencakup area kursi terpusat, sound standar, dan akses colokan listrik.",
-    "4. Dilarang membawa makanan berat dari luar tanpa izin pengelola."
+    "4. Mohon minta izin pengelola terlebih dahulu jika ingin membawa makanan berat dari luar."
   ],
   "updatedAt": "2026-11-14T10:39:39.668Z"
 },

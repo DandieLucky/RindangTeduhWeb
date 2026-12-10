@@ -51,9 +51,9 @@ export default async function HomePage() {
                 </h1>
 
                 <p className="text-base sm:text-lg text-warm-cream/80 max-w-xl leading-relaxed font-normal">
-                  Menikmati seduhan kopi lokal, kudapan hangat, dan semilir angin di bawah
-                  rindangnya pepohonan Politeknik Negeri Media Kreatif. Ruang temu terbuka untuk
-                  inspirasi, komunitas, dan jeda sejenak.
+                  Seduhan kopi lokal dan kudapan hangat di bawah rindangnya pepohonan Politeknik
+                  Negeri Media Kreatif. Tempat terbuka untuk duduk santai, mengerjakan tugas, atau
+                  berkumpul bersama teman.
                 </p>
 
                 <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
@@ -160,8 +160,8 @@ export default async function HomePage() {
                     Koneksi & Meja Luas
                   </h3>
                   <p className="text-xs sm:text-sm text-warm-cream/75 leading-relaxed">
-                    Didukung colokan listrik di setiap sudut dan Wi-Fi stabil untuk kerja kelompok,
-                    tugas akhir, atau temu komunitas.
+                    Kami menyediakan akses Wi-Fi, meja luas, dan colokan listrik untuk kerja
+                    kelompok, tugas akhir, atau diskusi komunitas.
                   </p>
                 </div>
               </div>
