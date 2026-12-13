@@ -78,6 +78,30 @@ export function AdminClient({
   // Menu editing modal / state
   const [editingItem, setEditingItem] = useState<MenuItem | null>(null);
   const [isNewItemModalOpen, setIsNewItemModalOpen] = useState(false);
+  const [modalCategoryId, setModalCategoryId] = useState<string>("");
+  const [modalSubcategory, setModalSubcategory] = useState<string>("");
+  const [isCustomSubcategory, setIsCustomSubcategory] = useState<boolean>(false);
+
+  useEffect(() => {
+    if (editingItem) {
+      setModalCategoryId(editingItem.categoryId);
+      setModalSubcategory(editingItem.subcategory || "");
+      setIsCustomSubcategory(false);
+    } else if (isNewItemModalOpen) {
+      setModalCategoryId(categories[0]?.id || "");
+      setModalSubcategory("");
+      setIsCustomSubcategory(false);
+    }
+  }, [editingItem, isNewItemModalOpen, categories]);
+
+  const subcategoryOptions = Array.from(
+    new Set(
+      items
+        .filter((i) => !modalCategoryId || i.categoryId === modalCategoryId)
+        .map((i) => i.subcategory?.trim())
+        .filter((s): s is string => Boolean(s))
+    )
+  );
 
   // Image upload compression state
   const [compressedImage, setCompressedImage] = useState<CompressedImageResult | null>(null);
@@ -915,6 +939,7 @@ export function AdminClient({
                   </h3>
 
                   <form
+                    key={editingItem?.id || (isNewItemModalOpen ? "new-item" : "closed")}
                     onSubmit={(e) => {
                       e.preventDefault();
                       const form = e.currentTarget;
@@ -922,14 +947,15 @@ export function AdminClient({
                       const name = formData.get("name") as string;
                       const categoryId = formData.get("categoryId") as string;
                       const subcategory = (
-                        (formData.get("subcategory") as string | null) ??
-                        editingItem?.subcategory ??
-                        ""
+                        isCustomSubcategory
+                          ? (formData.get("customSubcategory") as string) || ""
+                          : modalSubcategory
                       ).trim();
                       const price = Number(formData.get("price"));
                       const description = formData.get("description") as string;
                       const manualUrl = formData.get("imageUrl") as string;
                       const badge = formData.get("badge") as string;
+                      const tempOptions = formData.getAll("tempOptions").map(String);
                       const isFeatured = formData.get("isFeatured") === "on";
                       const isAvailable = formData.get("isAvailable") === "on";
 
@@ -947,7 +973,7 @@ export function AdminClient({
                         badge,
                         isFeatured,
                         isAvailable,
-                        tempOptions: editingItem?.tempOptions ?? [],
+                        tempOptions,
                         sortOrder: editingItem?.sortOrder,
                       });
                     }}
@@ -967,7 +993,12 @@ export function AdminClient({
                       <label className="block font-semibold mb-1">Kategori *</label>
                       <select
                         name="categoryId"
-                        defaultValue={editingItem?.categoryId || categories[0]?.id}
+                        value={modalCategoryId}
+                        onChange={(e) => {
+                          setModalCategoryId(e.target.value);
+                          setModalSubcategory("");
+                          setIsCustomSubcategory(false);
+                        }}
                         className="w-full px-3 py-2 border rounded"
                         required
                       >
@@ -981,12 +1012,38 @@ export function AdminClient({
 
                     <div>
                       <label className="block font-semibold mb-1">Subkategori</label>
-                      <input
+                      <select
                         name="subcategory"
-                        defaultValue={editingItem?.subcategory || ""}
-                        placeholder="Contoh: Latte, Black, Lain-lain"
+                        value={isCustomSubcategory ? "__custom__" : modalSubcategory}
+                        onChange={(e) => {
+                          if (e.target.value === "__custom__") {
+                            setIsCustomSubcategory(true);
+                          } else {
+                            setIsCustomSubcategory(false);
+                            setModalSubcategory(e.target.value);
+                          }
+                        }}
                         className="w-full px-3 py-2 border rounded"
-                      />
+                      >
+                        <option value="">Tanpa subkategori (Daftar Menu)</option>
+                        {subcategoryOptions.map((sub) => (
+                          <option key={sub} value={sub}>
+                            {sub}
+                          </option>
+                        ))}
+                        {modalSubcategory && !subcategoryOptions.includes(modalSubcategory) && (
+                          <option value={modalSubcategory}>{modalSubcategory}</option>
+                        )}
+                        <option value="__custom__">+ Tambah subkategori baru...</option>
+                      </select>
+                      {isCustomSubcategory && (
+                        <input
+                          name="customSubcategory"
+                          placeholder="Ketik nama subkategori baru..."
+                          className="w-full px-3 py-2 border rounded mt-2"
+                          autoFocus
+                        />
+                      )}
                     </div>
 
                     <div>
@@ -1082,6 +1139,25 @@ export function AdminClient({
                         defaultValue={editingItem?.badge || ""}
                         className="w-full px-3 py-2 border rounded"
                       />
+                    </div>
+
+                    <div>
+                      <span className="block font-semibold mb-1.5">
+                        Pilihan Penyajian / Suhu (Opsional)
+                      </span>
+                      <div className="flex flex-wrap gap-5">
+                        {["Dingin (Es)", "Panas (Hot)"].map((opt) => (
+                          <label key={opt} className="flex items-center gap-2 cursor-pointer">
+                            <input
+                              type="checkbox"
+                              name="tempOptions"
+                              value={opt}
+                              defaultChecked={editingItem?.tempOptions?.includes(opt) || false}
+                            />
+                            <span>{opt}</span>
+                          </label>
+                        ))}
+                      </div>
                     </div>
 
                     <div className="flex gap-6 pt-2">
