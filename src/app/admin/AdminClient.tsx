@@ -921,6 +921,11 @@ export function AdminClient({
                       const formData = new FormData(form);
                       const name = formData.get("name") as string;
                       const categoryId = formData.get("categoryId") as string;
+                      const subcategory = (
+                        (formData.get("subcategory") as string | null) ??
+                        editingItem?.subcategory ??
+                        ""
+                      ).trim();
                       const price = Number(formData.get("price"));
                       const description = formData.get("description") as string;
                       const manualUrl = formData.get("imageUrl") as string;
@@ -935,12 +940,15 @@ export function AdminClient({
                         id: editingItem ? editingItem.id : undefined,
                         name,
                         categoryId,
+                        subcategory,
                         price,
                         description,
                         imageUrl: finalImageUrl,
                         badge,
                         isFeatured,
                         isAvailable,
+                        tempOptions: editingItem?.tempOptions ?? [],
+                        sortOrder: editingItem?.sortOrder,
                       });
                     }}
                     className="space-y-4 text-xs"
@@ -969,6 +977,16 @@ export function AdminClient({
                           </option>
                         ))}
                       </select>
+                    </div>
+
+                    <div>
+                      <label className="block font-semibold mb-1">Subkategori</label>
+                      <input
+                        name="subcategory"
+                        defaultValue={editingItem?.subcategory || ""}
+                        placeholder="Contoh: Latte, Black, Lain-lain"
+                        className="w-full px-3 py-2 border rounded"
+                      />
                     </div>
 
                     <div>

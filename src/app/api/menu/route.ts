@@ -42,7 +42,10 @@ export async function POST(request: Request) {
       {
         id: typeof body.id === "string" ? body.id : undefined,
         categoryId: String(body.categoryId),
-        subcategory: typeof body.subcategory === "string" ? body.subcategory : "",
+        subcategory:
+          typeof body.subcategory === "string"
+            ? body.subcategory.trim()
+            : undefined,
         name: String(body.name).trim(),
         description:
           typeof body.description === "string" ? body.description : "",
@@ -57,7 +60,7 @@ export async function POST(request: Request) {
           : undefined,
         tempOptions: Array.isArray(body.tempOptions)
           ? body.tempOptions.map(String)
-          : [],
+          : undefined,
         badge: typeof body.badge === "string" ? body.badge : "",
       },
       guard.session.user.fullName,

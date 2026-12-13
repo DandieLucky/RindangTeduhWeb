@@ -377,8 +377,24 @@ export async function saveMenuItem(
 
   const id = item.id || `item-${Date.now()}`;
   const price = Number(item.price) || 0;
+
+  let existing: Record<string, any> | null = null;
+  if (item.id) {
+    const { data: currentRow, error: readError } = await db()
+      .from("menu_items")
+      .select("subcategory, sort_order, temp_options")
+      .eq("id", item.id)
+      .maybeSingle();
+    if (readError) fail(readError, "Gagal memuat item menu");
+    existing = currentRow;
+  }
+
   const sortOrder =
-    item.sortOrder ?? (existingRows ? existingRows.length + 1 : 1);
+    item.sortOrder ?? existing?.sort_order ?? (existingRows ? existingRows.length + 1 : 1);
+  const subcategory =
+    item.subcategory !== undefined ? item.subcategory : existing?.subcategory || "";
+  const tempOptions =
+    item.tempOptions !== undefined ? item.tempOptions : existing?.temp_options || [];
 
   const { data, error } = await db()
     .from("menu_items")
@@ -386,7 +402,7 @@ export async function saveMenuItem(
       {
         id,
         category_id: item.categoryId,
-        subcategory: item.subcategory || "",
+        subcategory,
         name: item.name,
         description: item.description || "",
         price,
@@ -395,7 +411,7 @@ export async function saveMenuItem(
         is_featured: item.isFeatured !== undefined ? item.isFeatured : false,
         sort_order: sortOrder,
         badge: item.badge || "",
-        temp_options: item.tempOptions || [],
+        temp_options: tempOptions,
         updated_at: new Date().toISOString(),
       },
       { onConflict: "id" }

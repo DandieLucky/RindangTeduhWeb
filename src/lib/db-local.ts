@@ -240,19 +240,22 @@ export async function saveMenuItem(
   const store = await ensureDataStore();
   const id = item.id || `item-${Date.now()}`;
   const existingIndex = store.menuItems.findIndex((i) => i.id === id);
+  const existing = existingIndex >= 0 ? store.menuItems[existingIndex] : undefined;
 
   const menuItemObj: MenuItem = {
     id,
     categoryId: item.categoryId,
-    subcategory: item.subcategory || "",
+    subcategory:
+      item.subcategory !== undefined ? item.subcategory : existing?.subcategory || "",
     name: item.name,
     description: item.description || "",
     price: Number(item.price) || 0,
     imageUrl: item.imageUrl || "",
     isAvailable: item.isAvailable !== undefined ? item.isAvailable : true,
     isFeatured: item.isFeatured !== undefined ? item.isFeatured : false,
-    sortOrder: item.sortOrder ?? store.menuItems.length + 1,
-    tempOptions: item.tempOptions || [],
+    sortOrder: item.sortOrder ?? existing?.sortOrder ?? store.menuItems.length + 1,
+    tempOptions:
+      item.tempOptions !== undefined ? item.tempOptions : existing?.tempOptions || [],
     badge: item.badge || "",
     updatedAt: new Date().toISOString(),
   };
