@@ -1799,10 +1799,8 @@ export function AdminClient({
                 </div>
               ))}
             </div>
-            )}
           </div>
-          );
-        })()}
+        )}
       </div>
     </div>
   );
