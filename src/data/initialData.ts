@@ -1444,8 +1444,8 @@ export const initialData: DatabaseStore = {
   "maxGuests": 80,
   "overCapacityMode": "WARNING",
   "overCapacityNote": "Kapasitas kursi melebihi batas standar (80 orang). Pengajuan tetap kami terima, tim kami akan mengonfirmasi kesiapan kursi tambahan & layout meja via DM Instagram.",
-  "pricePerPerson": 25000,
-  "pricePerHour": 50000,
+  "pricePerPerson": 5000,
+  "pricePerHour": 20000,
   "baseFee": 0,
   "availableDurations": [
     2,

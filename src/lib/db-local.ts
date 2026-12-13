@@ -16,7 +16,10 @@ import {
 } from "@/types";
 import { initialData } from "@/data/initialData";
 import { RateLimitError, StorageNotConfiguredError, ValidationError } from "@/lib/errors";
-import { validateReservationInput } from "@/lib/reservationValidation";
+import {
+  calculateReservationPricing,
+  validateReservationInput,
+} from "@/lib/reservationValidation";
 
 // Local JSON store. Used for development only. Production on Vercel must set
 // the Supabase environment variables so src/lib/db-supabase.ts is selected.
@@ -401,10 +404,11 @@ export async function createReservation(
     );
   }
 
-  const estimatedPrice =
-    input.guestCount * rules.pricePerPerson +
-    input.durationHours * rules.pricePerHour +
-    rules.baseFee;
+  const { totalEstimatedPrice: estimatedPrice } = calculateReservationPricing(
+    input.guestCount,
+    input.durationHours,
+    rules
+  );
 
   const now = new Date();
   const prefix = `RT-${String(now.getFullYear()).slice(-2)}${String(

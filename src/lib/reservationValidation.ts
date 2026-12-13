@@ -3,6 +3,26 @@ import type { NewReservationInput, ReservationRules } from "@/types";
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 const PHONE_PATTERN = /^[+()\d\s-]{7,30}$/;
 
+export const GUEST_CHARGE_THRESHOLD = 15;
+
+export function calculateReservationPricing(
+  guestCount: number,
+  durationHours: number,
+  rules: Pick<ReservationRules, "pricePerPerson" | "pricePerHour" | "baseFee">
+) {
+  const priceFromGuests =
+    guestCount > GUEST_CHARGE_THRESHOLD ? guestCount * rules.pricePerPerson : 0;
+  const priceFromDuration = durationHours * rules.pricePerHour;
+  const totalEstimatedPrice =
+    priceFromGuests + priceFromDuration + (rules.baseFee || 0);
+
+  return {
+    priceFromGuests,
+    priceFromDuration,
+    totalEstimatedPrice,
+  };
+}
+
 export function validateReservationInput(
   input: NewReservationInput,
   rules: ReservationRules

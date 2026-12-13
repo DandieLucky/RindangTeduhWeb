@@ -297,9 +297,9 @@ export default async function HomePage() {
                   <div>
                     <span className="text-sm text-warm-cream/70 block">Mulai</span>
                     <span className="tabular-nums text-3xl font-bold text-warm-cream">
-                      Rp {rules.pricePerPerson.toLocaleString("id-ID")}
+                      Rp {rules.pricePerHour.toLocaleString("id-ID")}
                     </span>
-                    <span className="text-sm text-warm-cream/70 ml-2">/ orang</span>
+                    <span className="text-sm text-warm-cream/70 ml-2">/ jam</span>
                   </div>
 
                   <p className="text-xs text-warm-cream/75 leading-relaxed">

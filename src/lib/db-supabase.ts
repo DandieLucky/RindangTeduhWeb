@@ -13,7 +13,10 @@ import {
 } from "@/types";
 import { initialData } from "@/data/initialData";
 import { RateLimitError, ValidationError } from "@/lib/errors";
-import { validateReservationInput } from "@/lib/reservationValidation";
+import {
+  calculateReservationPricing,
+  validateReservationInput,
+} from "@/lib/reservationValidation";
 import { supabaseAdmin } from "@/lib/supabase";
 
 function db() {
@@ -586,10 +589,11 @@ export async function createReservation(
   const validationError = validateReservationInput(input, rules);
   if (validationError) throw new ValidationError(validationError);
 
-  const estimatedPrice =
-    input.guestCount * rules.pricePerPerson +
-    input.durationHours * rules.pricePerHour +
-    rules.baseFee;
+  const { totalEstimatedPrice: estimatedPrice } = calculateReservationPricing(
+    input.guestCount,
+    input.durationHours,
+    rules
+  );
 
   const now = new Date();
   const prefix = `RT-${String(now.getFullYear()).slice(-2)}${String(

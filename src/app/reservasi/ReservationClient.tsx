@@ -5,6 +5,10 @@ import { BrandLogo } from "@/components/BrandLogo";
 import React, { useState } from "react";
 import { ReservationRules, Reservation } from "@/types";
 import {
+  GUEST_CHARGE_THRESHOLD,
+  calculateReservationPricing,
+} from "@/lib/reservationValidation";
+import {
   Calendar,
   Clock,
   Users,
@@ -49,9 +53,8 @@ export function ReservationClient({
   const [copiedText, setCopiedText] = useState<boolean>(false);
 
   // Calculation
-  const priceFromGuests = guestCount * rules.pricePerPerson;
-  const priceFromDuration = durationHours * rules.pricePerHour;
-  const totalEstimatedPrice = priceFromGuests + priceFromDuration + rules.baseFee;
+  const { priceFromGuests, priceFromDuration, totalEstimatedPrice } =
+    calculateReservationPricing(guestCount, durationHours, rules);
 
   // Validation
   const isBelowMin = guestCount < rules.minGuests;
@@ -193,10 +196,12 @@ Mohon dicek ketersediaan jadwalnya. Terima kasih!`;
                 </span>
                 <ul className="text-xs sm:text-sm text-warm-cream/90 space-y-1 tabular-nums">
                   <li>
-                    • Per orang: Rp {rules.pricePerPerson.toLocaleString("id-ID")} / orang
+                    • Tempat: Rp {rules.pricePerHour.toLocaleString("id-ID")} / jam
                   </li>
                   <li>
-                    • Per jam: Rp {rules.pricePerHour.toLocaleString("id-ID")} / jam
+                    • Tamu (&gt; {GUEST_CHARGE_THRESHOLD} orang): Rp{" "}
+                    {rules.pricePerPerson.toLocaleString("id-ID")} / orang (≤{" "}
+                    {GUEST_CHARGE_THRESHOLD} orang gratis)
                   </li>
                   {rules.baseFee > 0 && (
                     <li>
@@ -439,8 +444,9 @@ Mohon dicek ketersediaan jadwalnya. Terima kasih!`;
                     <div className="space-y-1.5 text-xs text-warm-cream/90 tabular-nums">
                       <div className="flex justify-between gap-3">
                         <span>
-                          Tamu ({guestCount} org x Rp{" "}
-                          {rules.pricePerPerson.toLocaleString("id-ID")})
+                          {guestCount > GUEST_CHARGE_THRESHOLD
+                            ? `Tamu (${guestCount} org x Rp ${rules.pricePerPerson.toLocaleString("id-ID")})`
+                            : `Tamu (${guestCount} org, maks. ${GUEST_CHARGE_THRESHOLD} org tanpa biaya per orang)`}
                         </span>
                         <span>Rp {priceFromGuests.toLocaleString("id-ID")}</span>
                       </div>

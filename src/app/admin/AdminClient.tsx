@@ -29,6 +29,7 @@ import {
   QrCode,
   ListOrdered,
   Search,
+  X,
   Copy,
   LogOut,
   Upload,
@@ -114,6 +115,10 @@ export function AdminClient({
   // Reservation filter
   const [resStatusFilter, setResStatusFilter] = useState<string>("ALL");
   const [resSearchQuery, setResSearchQuery] = useState<string>("");
+
+  // Menu search filters (Cashier & Catalog)
+  const [cashierSearch, setCashierSearch] = useState<string>("");
+  const [catalogSearch, setCatalogSearch] = useState<string>("");
 
   // QR Code generator data
   const [qrMenuDataUrl, setQrMenuDataUrl] = useState<string>("");
@@ -439,24 +444,24 @@ export function AdminClient({
       {/* MAIN LAYOUT */}
       <div className="motion-enter flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8 space-y-6">
         {/* TABS NAVIGATION */}
-        <div className="flex flex-wrap items-center gap-2 border-b border-edge pb-3">
+        <div className="flex items-center gap-1.5 overflow-x-auto border-b border-edge pb-3 scrollbar-none">
           <button
             type="button"
             onClick={() => setActiveTab("cashier")}
-            className={`px-4 py-2.5 rounded-lg text-xs font-semibold tracking-wider transition-colors flex items-center gap-1.5 min-h-[44px] ${
+            className={`px-3 py-2 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 transition-colors flex items-center gap-1.5 min-h-[40px] ${
               activeTab === "cashier"
                 ? "bg-deep-forest text-warm-cream shadow-sm"
                 : "bg-control text-ink border border-edge hover:bg-recessed"
             }`}
           >
             <ToggleRight className="w-4 h-4" />
-            <span>Panel Kasir (Stok Cepat)</span>
+            <span>Stok Cepat</span>
           </button>
 
           <button
             type="button"
             onClick={() => setActiveTab("reservations")}
-            className={`px-4 py-2.5 rounded-lg text-xs font-semibold tracking-wider transition-colors flex items-center gap-1.5 min-h-[44px] ${
+            className={`px-3 py-2 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 transition-colors flex items-center gap-1.5 min-h-[40px] ${
               activeTab === "reservations"
                 ? "bg-deep-forest text-warm-cream shadow-sm"
                 : "bg-control text-ink border border-edge hover:bg-recessed"
@@ -471,94 +476,136 @@ export function AdminClient({
               <button
                 type="button"
                 onClick={() => setActiveTab("menu")}
-                className={`px-4 py-2.5 rounded-lg text-xs font-semibold tracking-wider transition-colors flex items-center gap-1.5 min-h-[44px] ${
+                className={`px-3 py-2 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 transition-colors flex items-center gap-1.5 min-h-[40px] ${
                   activeTab === "menu"
                     ? "bg-deep-forest text-warm-cream shadow-sm"
                     : "bg-control text-ink border border-edge hover:bg-recessed"
                 }`}
               >
                 <Coffee className="w-4 h-4" />
-                <span>Katalog Menu & Kategori</span>
+                <span>Menu & Kategori</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => setActiveTab("rules")}
-                className={`px-4 py-2.5 rounded-lg text-xs font-semibold tracking-wider transition-colors flex items-center gap-1.5 min-h-[44px] ${
+                className={`px-3 py-2 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 transition-colors flex items-center gap-1.5 min-h-[40px] ${
                   activeTab === "rules"
                     ? "bg-deep-forest text-warm-cream shadow-sm"
                     : "bg-control text-ink border border-edge hover:bg-recessed"
                 }`}
               >
                 <Settings className="w-4 h-4" />
-                <span>Aturan & Rumus Reservasi</span>
+                <span>Aturan Reservasi</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => setActiveTab("settings")}
-                className={`px-4 py-2.5 rounded-lg text-xs font-semibold tracking-wider transition-colors flex items-center gap-1.5 min-h-[44px] ${
+                className={`px-3 py-2 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 transition-colors flex items-center gap-1.5 min-h-[40px] ${
                   activeTab === "settings"
                     ? "bg-deep-forest text-warm-cream shadow-sm"
                     : "bg-control text-ink border border-edge hover:bg-recessed"
                 }`}
               >
                 <Edit className="w-4 h-4" />
-                <span>Profil Kafe & Jam Buka</span>
+                <span>Profil & Jam Buka</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => setActiveTab("qr")}
-                className={`px-4 py-2.5 rounded-lg text-xs font-semibold tracking-wider transition-colors flex items-center gap-1.5 min-h-[44px] ${
+                className={`px-3 py-2 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 transition-colors flex items-center gap-1.5 min-h-[40px] ${
                   activeTab === "qr"
                     ? "bg-deep-forest text-warm-cream shadow-sm"
                     : "bg-control text-ink border border-edge hover:bg-recessed"
                 }`}
               >
                 <QrCode className="w-4 h-4" />
-                <span>Generator QR & NFC</span>
+                <span>QR & NFC</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => setActiveTab("logs")}
-                className={`px-4 py-2.5 rounded-lg text-xs font-semibold tracking-wider transition-colors flex items-center gap-1.5 min-h-[44px] ${
+                className={`px-3 py-2 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 transition-colors flex items-center gap-1.5 min-h-[40px] ${
                   activeTab === "logs"
                     ? "bg-deep-forest text-warm-cream shadow-sm"
                     : "bg-control text-ink border border-edge hover:bg-recessed"
                 }`}
               >
                 <ListOrdered className="w-4 h-4" />
-                <span>Log Audit Sistem</span>
+                <span>Log Audit</span>
               </button>
             </>
           )}
         </div>
 
         {/* TAB 1: FAST CASHIER STOCK TOGGLE (PRD-F-16) */}
-        {activeTab === "cashier" && (
+        {activeTab === "cashier" && (() => {
+          const q = cashierSearch.trim().toLowerCase();
+          const filteredCashierItems = !q
+            ? items
+            : items.filter((item) => {
+                const catName =
+                  categories.find((c) => c.id === item.categoryId)?.name.toLowerCase() || "";
+                return (
+                  item.name.toLowerCase().includes(q) ||
+                  (item.subcategory || "").toLowerCase().includes(q) ||
+                  catName.includes(q)
+                );
+              });
+
+          return (
           <div className="space-y-6">
-            <div className="glass-panel p-6 rounded-[1.5rem] flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-              <div>
-                <h2 className="text-xl font-bold text-ink">
-                  Panel Cepat Stok Menu (Kasir)
-                </h2>
-                <p className="text-xs text-muted-ink mt-1">
-                  Ubah ketersediaan stok menu dalam 1 ketukan. Perubahan langsung tersinkronisasi ke
-                  halaman /menu pengunjung via On-Demand Revalidation.
-                </p>
+            <div className="glass-panel p-6 rounded-[1.5rem] space-y-4">
+              <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                <div>
+                  <h2 className="text-xl font-bold text-ink">
+                    Panel Cepat Stok Menu (Kasir)
+                  </h2>
+                  <p className="text-xs text-muted-ink mt-1">
+                    Ubah ketersediaan stok menu dalam 1 ketukan. Perubahan langsung tersinkronisasi ke
+                    halaman /menu pengunjung via On-Demand Revalidation.
+                  </p>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="text-xs text-muted-ink">Dioperasikan sebagai:</span>
+                  <span className="px-2.5 py-1 rounded bg-recessed text-ink font-semibold text-xs">
+                    {currentUser.fullName} ({currentUser.role})
+                  </span>
+                </div>
               </div>
-              <div className="flex items-center gap-2">
-                <span className="text-xs text-muted-ink">Dioperasikan sebagai:</span>
-                <span className="px-2.5 py-1 rounded bg-recessed text-ink font-semibold text-xs">
-                  {currentUser.fullName} ({currentUser.role})
-                </span>
+
+              <div className="relative max-w-md">
+                <Search className="w-4 h-4 text-muted-ink absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <input
+                  type="search"
+                  value={cashierSearch}
+                  onChange={(e) => setCashierSearch(e.target.value)}
+                  placeholder="Cari menu, kategori, atau subkategori..."
+                  className="w-full pl-10 pr-9 py-2 text-xs rounded-lg border border-edge bg-control text-ink min-h-[42px]"
+                />
+                {cashierSearch && (
+                  <button
+                    type="button"
+                    onClick={() => setCashierSearch("")}
+                    aria-label="Bersihkan pencarian stok"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-ink hover:text-ink p-1"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                )}
               </div>
             </div>
 
+            {filteredCashierItems.length === 0 ? (
+              <div className="glass-panel p-8 rounded-2xl text-center text-xs text-muted-ink">
+                Tidak ada menu yang cocok dengan &quot;{cashierSearch}&quot;.
+              </div>
+            ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {items.map((item) => (
+              {filteredCashierItems.map((item) => (
                 <div
                   key={item.id}
                   className="glass-panel p-4 rounded-2xl flex items-center justify-between gap-3 hover:border-moss/60 transition-colors"
@@ -605,8 +652,10 @@ export function AdminClient({
                 </div>
               ))}
             </div>
+            )}
           </div>
-        )}
+          );
+        })()}
 
         {/* TAB 2: RESERVATIONS LIST & PROCESSING (PRD-F-17) */}
         {activeTab === "reservations" && (
@@ -813,11 +862,27 @@ export function AdminClient({
             </div>
 
             {/* Menu Items CRUD */}
+            {(() => {
+              const q = catalogSearch.trim().toLowerCase();
+              const filteredCatalogItems = !q
+                ? items
+                : items.filter((item) => {
+                    const catName =
+                      categories.find((c) => c.id === item.categoryId)?.name.toLowerCase() || "";
+                    return (
+                      item.name.toLowerCase().includes(q) ||
+                      (item.subcategory || "").toLowerCase().includes(q) ||
+                      catName.includes(q)
+                    );
+                  });
+
+              return (
             <div className="glass-panel p-6 rounded-[1.5rem] space-y-6">
               <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                 <div>
                   <h2 className="text-xl font-bold text-ink">
-                    Daftar Item Menu ({items.length})
+                    Daftar Item Menu ({filteredCatalogItems.length}
+                    {catalogSearch ? ` dari ${items.length}` : ""})
                   </h2>
                   <p className="text-xs text-muted-ink">
                     Tambah, edit foto dengan kompresi WebP otomatis, harga, rekomendasi, dan status.
@@ -837,6 +902,27 @@ export function AdminClient({
                 </button>
               </div>
 
+              <div className="relative max-w-md">
+                <Search className="w-4 h-4 text-muted-ink absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <input
+                  type="search"
+                  value={catalogSearch}
+                  onChange={(e) => setCatalogSearch(e.target.value)}
+                  placeholder="Cari menu, kategori, atau subkategori..."
+                  className="w-full pl-10 pr-9 py-2 text-xs rounded-lg border border-edge bg-control text-ink min-h-[42px]"
+                />
+                {catalogSearch && (
+                  <button
+                    type="button"
+                    onClick={() => setCatalogSearch("")}
+                    aria-label="Bersihkan pencarian katalog"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-ink hover:text-ink p-1"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                )}
+              </div>
+
               {/* Table of items */}
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
@@ -852,7 +938,14 @@ export function AdminClient({
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-edge">
-                    {items.map((item) => {
+                    {filteredCatalogItems.length === 0 ? (
+                      <tr>
+                        <td colSpan={7} className="p-6 text-center text-muted-ink">
+                          Tidak ada menu yang cocok dengan &quot;{catalogSearch}&quot;.
+                        </td>
+                      </tr>
+                    ) : (
+                    filteredCatalogItems.map((item) => {
                       const cat = categories.find((c) => c.id === item.categoryId);
                       return (
                         <tr key={item.id} className="hover:bg-amber-50/40">
@@ -924,11 +1017,14 @@ export function AdminClient({
                           </td>
                         </tr>
                       );
-                    })}
+                    })
+                    )}
                   </tbody>
                 </table>
               </div>
             </div>
+              );
+            })()}
 
             {/* Modal Edit / Add Item with Client-Side WebP Compression */}
             {(editingItem || isNewItemModalOpen) && (
@@ -1703,8 +1799,10 @@ export function AdminClient({
                 </div>
               ))}
             </div>
+            )}
           </div>
-        )}
+          );
+        })()}
       </div>
     </div>
   );
